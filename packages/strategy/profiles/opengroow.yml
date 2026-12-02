@@ -1,4 +1,4 @@
-schemaVersion: 2
+schemaVersion: 4
 category: system
 # OpenGroow's own read-only MCP (ADR-080): no url, no other server next to it.
 mcpServers:
