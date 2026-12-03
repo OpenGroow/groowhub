@@ -1,4 +1,21 @@
 name: Freeform
-description: Neutral recipe that follows the Mission Brief.
-instructions: Produce the reel the Mission Brief asks for, with no additional creative direction. Follow the Mission Brief for the subject, the tone and the length.
+description: Generate a short video with MoneyPrinterTurbo
+
+parameters:
+  body:
+    video_subject:
+      type: generate
+      prompt: Generate a compelling video subject from the mission brief.
+
+    video_aspect: "9:16"
+    video_source: comfyui
+    video_count: 1
+    video_clip_duration: 5
+    subtitle_enabled: true
+    subtitle_display_mode: word_by_word
+    voice_rate: 1.0
+    bgm_type: random
+    bgm_volume: 0.2
+
+instructions: Create a short video from the Mission Brief, using the requested subject and tone.
 constraints: []
