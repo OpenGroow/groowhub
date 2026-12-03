@@ -1,0 +1,225 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "produce_video",
+        "description": "Produces a short-form reel from a subject (and optionally a full script) via MoneyPrinterTurbo. Returns immediately with a runId; poll get_run_status(runId) until status is completed or failed.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "video_subject": { "type": "string", "minLength": 1 },
+            "video_script": { "type": "string" },
+            "video_terms": {
+              "anyOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ]
+            },
+            "video_aspect": { "type": "string" },
+            "video_fit_mode": { "type": "string" },
+            "video_concat_mode": { "type": "string" },
+            "video_transition_mode": { "type": "string" },
+            "video_clip_duration": { "type": "number" },
+            "video_clip_speed": { "type": "number" },
+            "match_materials_to_script": { "type": "boolean" },
+            "video_source": { "type": "string" },
+            "custom_audio_file": { "type": "string" },
+            "video_language": { "type": "string" },
+            "voice_name": { "type": "string" },
+            "voice_volume": { "type": "number" },
+            "voice_rate": { "type": "number" },
+            "bgm_type": { "type": "string" },
+            "bgm_file": { "type": "string" },
+            "bgm_volume": { "type": "number" },
+            "video_music_prompt": { "type": "string" },
+            "subtitle_enabled": { "type": "boolean" },
+            "subtitle_position": { "type": "string" },
+            "subtitle_display_mode": { "type": "string" },
+            "subtitle_animation": { "type": "string" },
+            "font_name": { "type": "string" },
+            "text_fore_color": { "type": "string" },
+            "font_size": { "type": "number" },
+            "stroke_color": { "type": "string" },
+            "stroke_width": { "type": "number" },
+            "n_threads": { "type": "number" },
+            "paragraph_number": { "type": "number" },
+            "video_script_prompt": { "type": "string" },
+            "custom_system_prompt": { "type": "string" }
+          },
+          "required": ["video_subject"],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "runId": { "type": "string", "format": "uuid" },
+                "status": { "const": "started" },
+                "dryRun": { "type": "boolean" }
+              },
+              "required": ["runId", "status"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "isError": { "const": true },
+                "errorCategory": { "enum": ["rate_limit", "validation", "provider_error"] },
+                "message": { "type": "string" },
+                "details": { "type": "object", "additionalProperties": true }
+              },
+              "required": ["isError", "errorCategory", "message"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "get_run_status",
+        "description": "Returns the current status of a run started by produce_video: pending, running, completed, or failed. runId is MoneyPrinterTurbo's own task_id.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "runId": { "type": "string", "format": "uuid" }
+          },
+          "required": ["runId"],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "runId": { "type": "string", "format": "uuid" },
+                "status": { "enum": ["pending", "running", "completed", "failed"] },
+                "nextPollAfterSeconds": { "const": 15 },
+                "output": {
+                  "type": "object",
+                  "properties": { "taskId": { "type": "string", "format": "uuid" } },
+                  "required": ["taskId"],
+                  "additionalProperties": false
+                },
+                "dryRun": { "type": "boolean" }
+              },
+              "required": ["runId", "status"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "isError": { "const": true },
+                "errorCategory": { "enum": ["not_found", "rate_limit", "validation", "provider_error"] },
+                "message": { "type": "string" },
+                "details": { "type": "object", "additionalProperties": true }
+              },
+              "required": ["isError", "errorCategory", "message"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "get_project_status",
+        "description": "Reports whether this server can serve a run: { configured: true }, or { configured: false, message } when MoneyPrinterTurbo is unreachable.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "configured": { "const": true },
+                "dryRun": { "type": "boolean" }
+              },
+              "required": ["configured"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "configured": { "const": false },
+                "message": { "type": "string" }
+              },
+              "required": ["configured", "message"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "get_video",
+        "description": "Returns the public URL of the final video of a completed run started by produce_video: { runId, videoUrl }. Call it once get_run_status reports completed. The URL is publicly reachable, so it can be handed to a publisher.",
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "runId": { "type": "string", "format": "uuid" }
+          },
+          "required": ["runId"],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "runId": { "type": "string", "format": "uuid" },
+                "videoUrl": { "type": "string", "format": "uri" },
+                "dryRun": { "type": "boolean" }
+              },
+              "required": ["runId", "videoUrl"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "isError": { "const": true },
+                "errorCategory": { "enum": ["not_found", "not_ready", "rate_limit", "validation", "provider_error"] },
+                "message": { "type": "string" },
+                "details": { "type": "object", "additionalProperties": true }
+              },
+              "required": ["isError", "errorCategory", "message"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        }
+      }
+    ]
+  }
+}

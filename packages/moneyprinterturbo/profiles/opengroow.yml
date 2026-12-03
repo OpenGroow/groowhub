@@ -1,21 +1,13 @@
 schemaVersion: 4
 category: marketing
-mcpServers:
-  - name: moneyprinterturbo-mcp
-    transport: streamable-http
-    url: http://host.docker.internal:4600/mcp
-    activationUrl: http://localhost:4600/mcp
-    publicBaseUrl: http://localhost:4600
+httpServers:
+  - name: moneyprinterturbo
+    url: http://host.docker.internal:8501
     callTimeout: 600000
+    toolsFile: tools/moneyprinterturbo.json
 statusCheck:
-  server: moneyprinterturbo-mcp
+  server: moneyprinterturbo
   mcpTool: get_project_status
-requirements:
-  - key: apiKey
-    type: password
-    label: MCP API key (MCP_API_KEY of moneyprinterturbo-mcp)
-    required: true
-    immutable: true
 missionTypes:
   - type: create_reel
     kind: creative
@@ -38,7 +30,7 @@ missionTypes:
         tool: get_video
     review:
       kind: video
-      server: moneyprinterturbo-mcp
+      server: moneyprinterturbo
       path: /videos/{id}/final
       actions:
         - key: approve
@@ -64,7 +56,7 @@ missionTypes:
 externalJobsByMissionType:
   create_reel:
     produce_video:
-      server: moneyprinterturbo-mcp
+      server: moneyprinterturbo
       mcpTool: get_run_status
       statusField: status
       terminalStates:
