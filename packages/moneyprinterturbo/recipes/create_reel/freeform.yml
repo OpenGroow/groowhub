@@ -1,7 +1,7 @@
 name: Freeform
 description: Generate a short video with MoneyPrinterTurbo
 
-technicalRecipe:
+parameters:
   body:
     video_subject:
       type: generate
