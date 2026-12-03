@@ -4,8 +4,9 @@ category: marketing
 httpServers:
   - name: moneyprinterturbo
     url: http://host.docker.internal:8080
+    publicBaseUrl: http://127.0.0.1:8080
     openapiUrl: /openapi.json
-    callTimeout: 30000
+    callTimeout: 30
 
 missionTypes:
   - type: create_reel
@@ -52,6 +53,7 @@ missionTypes:
 
     review:
       kind: video
+      service: workspace
       actions:
         - key: approve
           label: Validate
