@@ -41,12 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Use the current CLI for native formats. Keep the legacy CLI temporarily
-      # for schemaVersion 1 and 2 packages while they are being migrated.
+      # The CLI is a published bundle of the product's manifest readers.
+      # Bump the pinned version when a manifest format changes.
       - name: Validate every package and the index
         env:
           VALIDATOR: "@opengroow/groowhub-cli@0.13.0"
-          LEGACY_VALIDATOR: "@opengroow/groowhub-cli@0.10.0"
         run: |
           status=0
           for dir in packages/*/; do
@@ -55,12 +54,7 @@ jobs:
             [ "$(basename "$dir")" = "analytics" ] && continue
             # the publisher- and analytics- prefixes are reserved for their tags (release.yml)
             case "$(basename "$dir")" in publisher-*|analytics-*) echo "::error::$dir: a Template cannot be named publisher-* or analytics-*"; status=1; continue;; esac
-            schema_version=$(sed -n 's/^schemaVersion:[[:space:]]*//p' "$dir/profiles/opengroow.yml" | head -n 1 | tr -d '\r')
-            case "$schema_version" in
-              1|2) validator="$LEGACY_VALIDATOR" ;;
-              *) validator="$VALIDATOR" ;;
-            esac
-            npx --yes "$validator" validate template "${dir%/}" || status=1
+            npx --yes "$VALIDATOR" validate template "${dir%/}" || status=1
           done
           npx --yes "$VALIDATOR" validate index index.json || status=1
           for dir in packages/publisher/*/; do
