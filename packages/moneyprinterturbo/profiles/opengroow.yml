@@ -1,4 +1,4 @@
-schemaVersion: 2
+schemaVersion: 4
 category: marketing
 mcpServers:
   - name: moneyprinterturbo-mcp
@@ -32,7 +32,6 @@ missionTypes:
     recipes:
       - id: freeform
         path: recipes/create_reel/freeform.yml
-        default: true
     publish:
       kind: video
       resource:

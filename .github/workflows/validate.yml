@@ -41,12 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # The CLI is a published bundle of the product's manifest readers
-      # (https://www.npmjs.com/package/@opengroow/groowhub-cli). Bump the pinned
-      # version when a manifest format changes.
+      # The CLI is a published bundle of the product's manifest readers.
+      # Bump the pinned version when a manifest format changes.
       - name: Validate every package and the index
         env:
-          VALIDATOR: "@opengroow/groowhub-cli@0.10.0"
+          VALIDATOR: "@opengroow/groowhub-cli@0.13.0"
         run: |
           status=0
           for dir in packages/*/; do
