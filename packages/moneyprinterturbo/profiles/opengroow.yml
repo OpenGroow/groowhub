@@ -1,46 +1,68 @@
 schemaVersion: 4
 category: marketing
+
 httpServers:
   - name: moneyprinterturbo
-    url: http://host.docker.internal:8501
-    callTimeout: 600000
-    toolsFile: tools/moneyprinterturbo.json
-statusCheck:
-  server: moneyprinterturbo
-  mcpTool: get_project_status
+    url: http://host.docker.internal:8080
+    openapiUrl: /openapi.json
+    callTimeout: 30000
+
 missionTypes:
   - type: create_reel
     kind: creative
     label: Create reel
     agentsMd: create_reel.md
+
     contextProviders:
       - observation-production-source
+
     payload: '{"prompt":""}'
+
     fields:
       - key: prompt
         label: Subject
         type: text
         required: true
+
     recipes:
       - id: freeform
         path: recipes/create_reel/freeform.yml
+
+    production:
+      server: moneyprinterturbo
+      produceTool: create_video_api_v1_videos_post
+
+      async:
+        jobId: /structuredContent/data/task_id
+        poll:
+          tool: get_task_api_v1_tasks__task_id__get
+          arguments:
+            path:
+              task_id: "{jobId}"
+          status: /structuredContent/data/state
+          success: [1]
+          failure: [-1]
+
+      artifactOutputs:
+        - path: /structuredContent/data/videos/0
+          kind: video
+
     publish:
       kind: video
-      resource:
-        tool: get_video
+
     review:
       kind: video
-      server: moneyprinterturbo
-      path: /videos/{id}/final
       actions:
         - key: approve
           label: Validate
           requiredStatus: to_validate
           transition: approved
+
         - key: publish
           label: Publish
           requiredStatus: approved
           transition: done
+
         - key: reject
           label: Reject with feedback
           requiredStatus: to_validate
@@ -53,17 +75,3 @@ missionTypes:
             kind: revision_run
             feedbackKey: feedback
           transition: doing
-externalJobsByMissionType:
-  create_reel:
-    produce_video:
-      server: moneyprinterturbo
-      mcpTool: get_run_status
-      statusField: status
-      terminalStates:
-        completed:
-          - completed
-        failed:
-          - failed
-      resultStatus: needs_human_review
-      artifactKind: video
-      onComplete: terminal
