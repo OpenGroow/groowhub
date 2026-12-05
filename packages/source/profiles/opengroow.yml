@@ -1,5 +1,6 @@
 schemaVersion: 4
 category: system
+image: agent.webp
 mcpServers: []
 jobTypes:
   - type: source_scoring
