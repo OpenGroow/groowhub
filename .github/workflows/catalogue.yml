@@ -1,0 +1,72 @@
+name: Catalogue
+
+# Rebuilds catalog.json, which the GroowHub website reads, from the releases the
+# indexes point at (tools/build-catalogue.mjs). The Release workflow's index
+# commits trigger it. A failed run commits nothing: the previous catalogue stays.
+#
+# It commits with the release GitHub App, the only actor besides maintainers
+# allowed to push to main.
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.json", "publishers.json", "analytics.json"]
+  workflow_dispatch:
+
+# Nothing by default; the App token carries the write access.
+permissions: {}
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      # Same pin as release.yml and validate.yml.
+      GROOWHUB_CLI: "@opengroow/groowhub-cli@0.15.0"
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main # a queued run reads the latest indexes
+          token: ${{ steps.app.outputs.token }}
+          persist-credentials: true # pushes the commit below
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build catalog.json
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+        run: node tools/build-catalogue.mjs
+
+      - name: Commit it
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          git add catalog.json
+          if git diff --cached --quiet; then
+            echo "catalog.json is up to date"
+            exit 0
+          fi
+          bot="${APP_SLUG}[bot]"
+          id=$(gh api "/users/${bot}" --jq .id)
+          git config user.name "$bot"
+          git config user.email "${id}+${bot}@users.noreply.github.com"
+          git commit -m "Update the catalogue"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          echo "::error::Could not push the catalogue; run the workflow again"
+          exit 1

@@ -40,6 +40,12 @@ package that has none.
 If a run stops between the release and the index commit, run **Release**
 again (Actions, Release, Run workflow): it reuses the existing release.
 
+## Website catalogue
+
+The **Catalogue** workflow writes `catalog.json`, which the GroowHub website reads. It runs when one of the three indexes changes on `main`, and by hand (**Run workflow**). `tools/build-catalogue.mjs` works from the published releases only: it checks each archive against its digest, reads it with `groowhub describe`, and links each image at the commit of its tag. Any problem fails the run and the previous catalogue stays. Do not edit `catalog.json` by hand.
+
+An Agent Template and each of its Recipes need an `image`: **Validate** and **Release** refuse a package without it.
+
 ## Publisher packages
 
 Publisher packages (Postiz, ...) are not Templates: they hold code that the
