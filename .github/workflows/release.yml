@@ -90,6 +90,8 @@ jobs:
               elif [ "$index" = "analytics.json" ]; then
                 npx --yes "$GROOWHUB_CLI" pack analytics "$dir" --out "$out"
               else
+                # Refuses a Template without its images before the tag exists (tags cannot be deleted).
+                npx --yes "$GROOWHUB_CLI" validate template "$dir" --tag "$tag"
                 npm pack "./$dir" --pack-destination "$out"
               fi
               file=$(ls "$out"/*.tgz)

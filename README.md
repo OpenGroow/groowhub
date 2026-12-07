@@ -81,7 +81,7 @@ GroowHub is a GitHub-based registry. It needs no separate server.
 groowhub/
 ├── index.json              # registry index
 ├── packages/               # one directory per Template
-├── tools/                  # release helpers (pending-releases, update-index)
+├── tools/                  # release helpers (pending-releases, update-index, build-catalogue)
 └── .github/                # validation, release, secret scan, CODEOWNERS
 ```
 
