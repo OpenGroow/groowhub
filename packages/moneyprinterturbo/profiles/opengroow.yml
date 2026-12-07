@@ -1,6 +1,6 @@
 schemaVersion: 4
 category: marketing
-image: agent.png
+image: agent.webp
 
 httpServers:
   - name: moneyprinterturbo
