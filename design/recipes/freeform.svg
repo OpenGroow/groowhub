@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Freeform recipe">
+<defs><pattern id="dots" x="45" y="45" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="45" cy="45" r="6" fill="#465cae" opacity=".55"/></pattern></defs>
+<rect width="1080" height="1080" fill="#16161a"/>
+<rect width="1080" height="1080" fill="url(#dots)"/>
+<circle cx="540" cy="540" r="210" fill="#16161a"/>
+<path d="M540 390C564 516 564 516 690 540C564 564 564 564 540 690C516 564 516 564 390 540C516 516 516 516 540 390Z" fill="#6f86d8"/>
+</svg>

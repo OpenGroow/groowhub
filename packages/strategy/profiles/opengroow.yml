@@ -1,5 +1,6 @@
 schemaVersion: 4
 category: system
+image: agent.webp
 # OpenGroow's own read-only MCP (ADR-080): no url, no other server next to it.
 mcpServers:
   - name: opengroow

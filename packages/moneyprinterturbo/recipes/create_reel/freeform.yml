@@ -1,4 +1,5 @@
 name: Freeform
+image: freeform.png
 description: Generate a short video with MoneyPrinterTurbo
 
 parameters:
