@@ -27,7 +27,7 @@ jobs:
       contents: read
     env:
       # Same pin as release.yml and validate.yml.
-      GROOWHUB_CLI: "@opengroow/groowhub-cli@0.15.0"
+      GROOWHUB_CLI: "@opengroow/groowhub-cli@0.16.0"
     steps:
       - uses: actions/create-github-app-token@v1
         id: app
