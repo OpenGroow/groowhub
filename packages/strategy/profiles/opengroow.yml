@@ -23,6 +23,8 @@ contextProviders:
   - content-planning-targets
 jobTypes:
   - type: strategic_review
+    lifecycle: strategy
     agentsMd: jobs/strategic-review.md
   - type: content_planning
+    lifecycle: planning
     agentsMd: jobs/content-planning.md
