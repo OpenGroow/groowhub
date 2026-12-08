@@ -5,3 +5,336 @@ mcpServers: []
 jobTypes:
   - type: source_scoring
     agentsMd: jobs/source-scoring.md
+# The social publication Source types of every Project: declared here, written by
+# producing Templates through `sharedSources` and by manual submissions. Only the
+# publication URL is required in their analysis.
+sources:
+  - type: instagram-reel
+    label: Instagram Reel
+    family: social-video
+    agentsMd: sources/instagram-reel.md
+    platform:
+      name: Instagram
+      icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjY0LjU4MyAyNjQuNTgzIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgeGxpbms6aHJlZj0iI2luc3RhZ3JhbV9pY29uX19hIiBpZD0iaW5zdGFncmFtX2ljb25fX2YiIGN4PSIxNTguNDI5IiBjeT0iNTc4LjA4OCIgcj0iNTIuMzUyIiBmeD0iMTU4LjQyOSIgZnk9IjU3OC4wODgiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtNC4wMzQxOCA0LjI4MDE4IDAgLTIzMzIuMjI3IDk0Mi4yMzYpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIvPjxyYWRpYWxHcmFkaWVudCB4bGluazpocmVmPSIjaW5zdGFncmFtX2ljb25fX2IiIGlkPSJpbnN0YWdyYW1faWNvbl9fZyIgY3g9IjE3Mi42MTUiIGN5PSI2MDAuNjkyIiByPSI2NSIgZng9IjE3Mi42MTUiIGZ5PSI2MDAuNjkyIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC42NzQ0MSAtMS4xNjIwMyAxLjUxMjgzIC44NzgwMSAtODE0LjM2NiAtNDcuODM1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiLz48cmFkaWFsR3JhZGllbnQgeGxpbms6aHJlZj0iI2luc3RhZ3JhbV9pY29uX19jIiBpZD0iaW5zdGFncmFtX2ljb25fX2giIGN4PSIxNDQuMDEyIiBjeT0iNTEuMzM3IiByPSI2Ny4wODEiIGZ4PSIxNDQuMDEyIiBmeT0iNTEuMzM3IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC0yLjM5ODkgLjY3NTQ5IC0uMjMwMDggLS44MTczMiA0NjQuOTk2IC0yNi40MDQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIvPjxyYWRpYWxHcmFkaWVudCB4bGluazpocmVmPSIjaW5zdGFncmFtX2ljb25fX2QiIGlkPSJpbnN0YWdyYW1faWNvbl9fZSIgY3g9IjE5OS43ODgiIGN5PSI2MjguNDM4IiByPSI1Mi4zNTIiIGZ4PSIxOTkuNzg4IiBmeT0iNjI4LjQzOCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMy4xMDc5NyAuODc2NTIgLS42MzE1IC0yLjIzOTE0IDEzNDUuNjUgMTM3NC4xOTgpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iaW5zdGFncmFtX2ljb25fX2QiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmMDA1ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZjMDFkOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJpbnN0YWdyYW1faWNvbl9fYyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzgwY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODIwYmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaW5zdGFncmFtX2ljb25fX2IiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZjMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZjMCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imluc3RhZ3JhbV9pY29uX19hIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmYzAiLz48c3RvcCBvZmZzZXQ9Ii4xMjQiIHN0b3AtY29sb3I9IiNmYzAiLz48c3RvcCBvZmZzZXQ9Ii41NjciIHN0b3AtY29sb3I9IiNmZTRhMDUiLz48c3RvcCBvZmZzZXQ9Ii42OTQiIHN0b3AtY29sb3I9IiNmZjBmM2YiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZTA2NTciIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjaW5zdGFncmFtX2ljb25fX2UpIiBkPSJNMjA0LjE1IDE4LjE0M2MtNTUuMjMgMC03MS4zODMuMDU3LTc0LjUyMy4zMTctMTEuMzM0Ljk0My0xOC4zODcgMi43MjgtMjYuMDcgNi41NTQtNS45MjIgMi45NDItMTAuNTkyIDYuMzUxLTE1LjIwMSAxMS4xMy04LjM5NCA4LjcxNi0xMy40ODEgMTkuNDM5LTE1LjMyMyAzMi4xODQtLjg5NSA2LjE4OC0xLjE1NiA3LjQ1LTEuMjA5IDM5LjA1Ni0uMDIgMTAuNTM2IDAgMjQuNCAwIDQyLjk5OSAwIDU1LjIuMDYyIDcxLjM0MS4zMjYgNzQuNDc2LjkxNiAxMS4wMzIgMi42NDUgMTcuOTczIDYuMzA4IDI1LjU2NSA3IDE0LjUzMyAyMC4zNyAyNS40NDMgMzYuMTIgMjkuNTE0IDUuNDUzIDEuNDA0IDExLjQ3NiAyLjE3OCAxOS4yMDggMi41NDQgMy4yNzcuMTQyIDM2LjY2OS4yNDQgNzAuMDgxLjI0NCAzMy40MTMgMCA2Ni44MjYtLjA0IDcwLjAyLS4yMDMgOC45NTQtLjQyMiAxNC4xNTMtMS4xMiAxOS45MDEtMi42MDYgMTUuODUyLTQuMDkgMjguOTc3LTE0LjgzOCAzNi4xMi0yOS41NzUgMy41OTEtNy40MDkgNS40MTItMTQuNjE0IDYuMjM2LTI1LjA3LjE4LTIuMjguMjU1LTM4LjYyNi4yNTUtNzQuOTI0IDAtMzYuMzA0LS4wODItNzIuNTgzLS4yNi03NC44NjMtLjgzNS0xMC42MjUtMi42NTYtMTcuNzctNi4zNjQtMjUuMzItMy4wNDItNi4xODItNi40Mi0xMC43OTktMTEuMzI0LTE1LjUxOS04Ljc1Mi04LjM2MS0xOS40NTUtMTMuNDUtMzIuMjEtMTUuMjktNi4xOC0uODk0LTcuNDEtMS4xNTgtMzkuMDMzLTEuMjEzeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjgxNiAtMTguMTQzKSIvPjxwYXRoIGZpbGw9InVybCgjaW5zdGFncmFtX2ljb25fX2YpIiBkPSJNMjA0LjE1IDE4LjE0M2MtNTUuMjMgMC03MS4zODMuMDU3LTc0LjUyMy4zMTctMTEuMzM0Ljk0My0xOC4zODcgMi43MjgtMjYuMDcgNi41NTQtNS45MjIgMi45NDItMTAuNTkyIDYuMzUxLTE1LjIwMSAxMS4xMy04LjM5NCA4LjcxNi0xMy40ODEgMTkuNDM5LTE1LjMyMyAzMi4xODQtLjg5NSA2LjE4OC0xLjE1NiA3LjQ1LTEuMjA5IDM5LjA1Ni0uMDIgMTAuNTM2IDAgMjQuNCAwIDQyLjk5OSAwIDU1LjIuMDYyIDcxLjM0MS4zMjYgNzQuNDc2LjkxNiAxMS4wMzIgMi42NDUgMTcuOTczIDYuMzA4IDI1LjU2NSA3IDE0LjUzMyAyMC4zNyAyNS40NDMgMzYuMTIgMjkuNTE0IDUuNDUzIDEuNDA0IDExLjQ3NiAyLjE3OCAxOS4yMDggMi41NDQgMy4yNzcuMTQyIDM2LjY2OS4yNDQgNzAuMDgxLjI0NCAzMy40MTMgMCA2Ni44MjYtLjA0IDcwLjAyLS4yMDMgOC45NTQtLjQyMiAxNC4xNTMtMS4xMiAxOS45MDEtMi42MDYgMTUuODUyLTQuMDkgMjguOTc3LTE0LjgzOCAzNi4xMi0yOS41NzUgMy41OTEtNy40MDkgNS40MTItMTQuNjE0IDYuMjM2LTI1LjA3LjE4LTIuMjguMjU1LTM4LjYyNi4yNTUtNzQuOTI0IDAtMzYuMzA0LS4wODItNzIuNTgzLS4yNi03NC44NjMtLjgzNS0xMC42MjUtMi42NTYtMTcuNzctNi4zNjQtMjUuMzItMy4wNDItNi4xODItNi40Mi0xMC43OTktMTEuMzI0LTE1LjUxOS04Ljc1Mi04LjM2MS0xOS40NTUtMTMuNDUtMzIuMjEtMTUuMjktNi4xOC0uODk0LTcuNDEtMS4xNTgtMzkuMDMzLTEuMjEzeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjgxNiAtMTguMTQzKSIvPjxwYXRoIGZpbGw9InVybCgjaW5zdGFncmFtX2ljb25fX2cpIiBkPSJNMjA0LjE1IDE4LjE0M2MtNTUuMjMgMC03MS4zODMuMDU3LTc0LjUyMy4zMTctMTEuMzM0Ljk0My0xOC4zODcgMi43MjgtMjYuMDcgNi41NTQtNS45MjIgMi45NDItMTAuNTkyIDYuMzUxLTE1LjIwMSAxMS4xMy04LjM5NCA4LjcxNi0xMy40ODEgMTkuNDM5LTE1LjMyMyAzMi4xODQtLjg5NSA2LjE4OC0xLjE1NiA3LjQ1LTEuMjA5IDM5LjA1Ni0uMDIgMTAuNTM2IDAgMjQuNCAwIDQyLjk5OSAwIDU1LjIuMDYyIDcxLjM0MS4zMjYgNzQuNDc2LjkxNiAxMS4wMzIgMi42NDUgMTcuOTczIDYuMzA4IDI1LjU2NSA3IDE0LjUzMyAyMC4zNyAyNS40NDMgMzYuMTIgMjkuNTE0IDUuNDUzIDEuNDA0IDExLjQ3NiAyLjE3OCAxOS4yMDggMi41NDQgMy4yNzcuMTQyIDM2LjY2OS4yNDQgNzAuMDgxLjI0NCAzMy40MTMgMCA2Ni44MjYtLjA0IDcwLjAyLS4yMDMgOC45NTQtLjQyMiAxNC4xNTMtMS4xMiAxOS45MDEtMi42MDYgMTUuODUyLTQuMDkgMjguOTc3LTE0LjgzOCAzNi4xMi0yOS41NzUgMy41OTEtNy40MDkgNS40MTItMTQuNjE0IDYuMjM2LTI1LjA3LjE4LTIuMjguMjU1LTM4LjYyNi4yNTUtNzQuOTI0IDAtMzYuMzA0LS4wODItNzIuNTgzLS4yNi03NC44NjMtLjgzNS0xMC42MjUtMi42NTYtMTcuNzctNi4zNjQtMjUuMzItMy4wNDItNi4xODItNi40Mi0xMC43OTktMTEuMzI0LTE1LjUxOS04Ljc1Mi04LjM2MS0xOS40NTUtMTMuNDUtMzIuMjEtMTUuMjktNi4xOC0uODk0LTcuNDEtMS4xNTgtMzkuMDMzLTEuMjEzeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjgxNiAtMTguMTQzKSIvPjxwYXRoIGZpbGw9InVybCgjaW5zdGFncmFtX2ljb25fX2gpIiBkPSJNMjA0LjE1IDE4LjE0M2MtNTUuMjMgMC03MS4zODMuMDU3LTc0LjUyMy4zMTctMTEuMzM0Ljk0My0xOC4zODcgMi43MjgtMjYuMDcgNi41NTQtNS45MjIgMi45NDItMTAuNTkyIDYuMzUxLTE1LjIwMSAxMS4xMy04LjM5NCA4LjcxNi0xMy40ODEgMTkuNDM5LTE1LjMyMyAzMi4xODQtLjg5NSA2LjE4OC0xLjE1NiA3LjQ1LTEuMjA5IDM5LjA1Ni0uMDIgMTAuNTM2IDAgMjQuNCAwIDQyLjk5OSAwIDU1LjIuMDYyIDcxLjM0MS4zMjYgNzQuNDc2LjkxNiAxMS4wMzIgMi42NDUgMTcuOTczIDYuMzA4IDI1LjU2NSA3IDE0LjUzMyAyMC4zNyAyNS40NDMgMzYuMTIgMjkuNTE0IDUuNDUzIDEuNDA0IDExLjQ3NiAyLjE3OCAxOS4yMDggMi41NDQgMy4yNzcuMTQyIDM2LjY2OS4yNDQgNzAuMDgxLjI0NCAzMy40MTMgMCA2Ni44MjYtLjA0IDcwLjAyLS4yMDMgOC45NTQtLjQyMiAxNC4xNTMtMS4xMiAxOS45MDEtMi42MDYgMTUuODUyLTQuMDkgMjguOTc3LTE0LjgzOCAzNi4xMi0yOS41NzUgMy41OTEtNy40MDkgNS40MTItMTQuNjE0IDYuMjM2LTI1LjA3LjE4LTIuMjguMjU1LTM4LjYyNi4yNTUtNzQuOTI0IDAtMzYuMzA0LS4wODItNzIuNTgzLS4yNi03NC44NjMtLjgzNS0xMC42MjUtMi42NTYtMTcuNzctNi4zNjQtMjUuMzItMy4wNDItNi4xODItNi40Mi0xMC43OTktMTEuMzI0LTE1LjUxOS04Ljc1Mi04LjM2MS0xOS40NTUtMTMuNDUtMzIuMjEtMTUuMjktNi4xOC0uODk0LTcuNDEtMS4xNTgtMzkuMDMzLTEuMjEzeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcxLjgxNiAtMTguMTQzKSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMzIuMzQ1IDMzLjk3M2MtMjYuNzE2IDAtMzAuMDcuMTE3LTQwLjU2My41OTQtMTAuNDcyLjQ4LTE3LjYyIDIuMTM2LTIzLjg3NiA0LjU2Ny02LjQ3IDIuNTEtMTEuOTU4IDUuODctMTcuNDI2IDExLjMzNS01LjQ3MiA1LjQ2NC04LjgzNCAxMC45NDgtMTEuMzU0IDE3LjQxMi0yLjQ0IDYuMjUyLTQuMSAxMy4zOTctNC41NyAyMy44NTgtLjQ3IDEwLjQ4Ni0uNTkzIDEzLjgzOC0uNTkzIDQwLjUzNSAwIDI2LjY5Ny4xMTkgMzAuMDM3LjU5NCA0MC41MjIuNDgyIDEwLjQ2NSAyLjE0IDE3LjYwOSA0LjU3IDIzLjg1OSAyLjUxNSA2LjQ2NSA1Ljg3NiAxMS45NSAxMS4zNDYgMTcuNDE0IDUuNDY2IDUuNDY4IDEwLjk1NSA4LjgzNCAxNy40MiAxMS4zNDUgNi4yNiAyLjQzMSAxMy40MSA0LjA4OCAyMy44ODEgNC41NjcgMTAuNDkzLjQ3NyAxMy44NDQuNTk0IDQwLjU1OS41OTQgMjYuNzE5IDAgMzAuMDYxLS4xMTcgNDAuNTU1LS41OTQgMTAuNDcyLS40OCAxNy42My0yLjEzNiAyMy44ODgtNC41NjcgNi40NjgtMi41MSAxMS45NDgtNS44NzcgMTcuNDE0LTExLjM0NSA1LjQ3Mi01LjQ2NCA4LjgzNC0xMC45NDkgMTEuMzU0LTE3LjQxMiAyLjQxOS02LjI1MiA0LjA3OS0xMy4zOTggNC41Ny0yMy44NTguNDcyLTEwLjQ4Ni41OTUtMTMuODI4LjU5NS00MC41MjVzLS4xMjMtMzAuMDQ3LS41OTQtNDAuNTMzYy0uNDkyLTEwLjQ2NS0yLjE1Mi0xNy42MDgtNC41Ny0yMy44NTgtMi41MjEtNi40NjYtNS44ODMtMTEuOTUtMTEuMzU1LTE3LjQxNC01LjQ3Mi01LjQ2OC0xMC45NDQtOC44MjctMTcuNDItMTEuMzM1LTYuMjcxLTIuNDMxLTEzLjQyNC00LjA4OC0yMy44OTctNC41NjctMTAuNDkzLS40NzctMTMuODM0LS41OTQtNDAuNTU4LS41OTR6bS04LjgyNSAxNy43MTVjMi42Mi0uMDA0IDUuNTQyIDAgOC44MjUgMCAyNi4yNjYgMCAyOS4zOC4wOTQgMzkuNzUyLjU2NSA5LjU5MS40MzggMTQuNzk3IDIuMDQgMTguMjY0IDMuMzg1IDQuNTkxIDEuNzgyIDcuODY0IDMuOTEyIDExLjMwNSA3LjM1MiAzLjQ0MyAzLjQ0IDUuNTc1IDYuNzE3IDcuMzYyIDExLjMwNSAxLjM0NiAzLjQ2IDIuOTUxIDguNjYzIDMuMzg4IDE4LjI0Ny40NyAxMC4zNjMuNTczIDEzLjQ3NS41NzMgMzkuNzEgMCAyNi4yMzMtLjEwMiAyOS4zNDYtLjU3MyAzOS43MDktLjQ0IDkuNTg0LTIuMDQyIDE0Ljc4Ni0zLjM4OCAxOC4yNDctMS43ODMgNC41ODctMy45MTkgNy44NTQtNy4zNjIgMTEuMjkyLTMuNDQzIDMuNDQxLTYuNzEyIDUuNTctMTEuMzA1IDcuMzUyLTMuNDYzIDEuMzUyLTguNjczIDIuOTUtMTguMjY0IDMuMzg4LTEwLjM3LjQ3LTEzLjQ4Ni41NzMtMzkuNzUyLjU3My0yNi4yNjggMC0yOS4zOC0uMTAyLTM5Ljc1MS0uNTczLTkuNTkyLS40NDMtMTQuNzk3LTIuMDQ0LTE4LjI2Ny0zLjM5LTQuNTktMS43ODEtNy44Ny0zLjkxMS0xMS4zMTMtNy4zNTItMy40NDMtMy40NC01LjU3NC02LjcwOS03LjM2Mi0xMS4yOTgtMS4zNDYtMy40NjEtMi45NS04LjY2My0zLjM4Ny0xOC4yNDctLjQ3Mi0xMC4zNjMtLjU2Ni0xMy40NzYtLjU2Ni0zOS43MjZzLjA5NC0yOS4zNDcuNTY2LTM5LjcxYy40MzgtOS41ODQgMi4wNC0xNC43ODYgMy4zODctMTguMjUgMS43ODMtNC41ODggMy45MTktNy44NjUgNy4zNjItMTEuMzA1IDMuNDQzLTMuNDQxIDYuNzIyLTUuNTcgMTEuMzEzLTcuMzU3IDMuNDY4LTEuMzUxIDguNjc1LTIuOTQ5IDE4LjI2Ny0zLjM4OSA5LjA3NS0uNDEgMTIuNTkyLS41MzIgMzAuOTI2LS41NTN6bTYxLjMzNyAxNi4zMjJjLTYuNTE4IDAtMTEuODA1IDUuMjc3LTExLjgwNSAxMS43OTIgMCA2LjUxMiA1LjI4NyAxMS43OTYgMTEuODA1IDExLjc5NiA2LjUxNyAwIDExLjgwNC01LjI4NCAxMS44MDQtMTEuNzk2IDAtNi41MTMtNS4yODctMTEuNzk2LTExLjgwNS0xMS43OTZ6bS01Mi41MTIgMTMuNzgyYy0yNy45IDAtNTAuNTE5IDIyLjYwMy01MC41MTkgNTAuNDgyIDAgMjcuODc5IDIyLjYyIDUwLjQ3MSA1MC41MiA1MC40NzFzNTAuNTEtMjIuNTkyIDUwLjUxLTUwLjQ3MWMwLTI3Ljg3OS0yMi42MTMtNTAuNDgyLTUwLjUxMy01MC40ODJ6bTAgMTcuNzE1YzE4LjExIDAgMzIuNzkyIDE0LjY3IDMyLjc5MiAzMi43NjcgMCAxOC4wOTYtMTQuNjgzIDMyLjc2Ny0zMi43OTIgMzIuNzY3LTE4LjExIDAtMzIuNzkxLTE0LjY3MS0zMi43OTEtMzIuNzY3IDAtMTguMDk4IDE0LjY4LTMyLjc2NyAzMi43OTEtMzIuNzY3eiIvPjwvc3ZnPg=="
+      pageHosts:
+        - instagram.com
+      originPattern: '^instagram\.com/(?:[^/]+/)?(?:p|reels?|tv)/([A-Za-z0-9_-]+)'
+      thumbnail: og-image
+      imageHosts:
+        - cdninstagram.com
+        - fbcdn.net
+      mediaLabels:
+        video: Reel
+    analysisSchema:
+      type: object
+      properties:
+        postUrl:
+          type: string
+          minLength: 1
+          title: Post URL
+        accountHandle:
+          type: string
+          minLength: 1
+          title: Account handle
+        caption:
+          type: string
+          title: Caption
+        hashtags:
+          type: array
+          items:
+            type: string
+          title: Hashtags
+        decision:
+          type: string
+          enum:
+            - liked
+            - commented
+            - liked_and_commented
+          title: Agent decision
+        likeCount:
+          type: integer
+          minimum: 0
+          title: Likes
+        viewCount:
+          type: integer
+          minimum: 0
+          title: Views
+        commentCount:
+          type: integer
+          minimum: 0
+          title: Comments
+        shareCount:
+          type: integer
+          minimum: 0
+          title: Shares
+        saveCount:
+          type: integer
+          minimum: 0
+          title: Saves
+        creativeFeatures:
+          type: object
+          title: Creative features
+          properties:
+            mediaType:
+              type: string
+              enum:
+                - video
+                - image
+                - carousel
+              title: Media type
+            format:
+              type: string
+              title: Format
+            duration:
+              type: number
+              minimum: 0
+              title: Duration (seconds)
+            hasTextOverlay:
+              type: boolean
+              title: Text overlay
+            facecam:
+              type: boolean
+              title: Facecam
+            visualStyle:
+              type: array
+              items:
+                type: string
+              title: Visual style
+            textStrategy:
+              type: object
+              title: Text strategy
+              properties:
+                persistence:
+                  type: string
+                  enum:
+                    - static
+                    - changing
+                  title: Persistence
+                position:
+                  type: string
+                  title: Position
+              additionalProperties: false
+            mediaStructure:
+              type: string
+              title: Media structure
+          additionalProperties: false
+        structureType:
+          type: string
+          enum:
+            - narrative
+            - montage
+            - other
+          title: Structure type
+        hook:
+          type: string
+          title: Hook
+        pacing:
+          type: string
+          title: Pacing
+        narrativeStructure:
+          type: string
+          title: Narrative structure
+        payoff:
+          type: string
+          title: Payoff
+        cta:
+          type: string
+          title: Call to action
+        transcriptRef:
+          type: string
+          title: Transcript reference
+        frameRefs:
+          type: array
+          items:
+            type: string
+          title: Frame references
+        relevanceReason:
+          type: string
+          title: Why it was retained
+        trigger:
+          type: string
+          enum:
+            - liked
+            - saved
+            - commented
+            - high_performance
+          title: Trigger
+        creativeMechanic:
+          type: string
+          title: Creative mechanic
+        informationCarrier:
+          type: array
+          items:
+            type: string
+            enum:
+              - text
+              - visuals
+              - speech
+          title: Information carrier
+      required:
+        - postUrl
+      additionalProperties: false
+  - type: tiktok-post
+    label: TikTok post
+    family: social-video
+    agentsMd: sources/tiktok-post.md
+    platform:
+      name: TikTok
+      icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJ0aWt0b2tfaWNvbl9kYXJrX19MYXllcl8yIiB2aWV3Qm94PSIwIDAgMzUyLjI4IDM5OC42NyI+PGRlZnM+PHN0eWxlPi50aWt0b2tfaWNvbl9kYXJrX19jbHMtMntmaWxsOiNmZTJjNTV9LnRpa3Rva19pY29uX2RhcmtfX2Nscy0ze2ZpbGw6IzI1ZjRlZX08L3N0eWxlPjwvZGVmcz48ZyBpZD0idGlrdG9rX2ljb25fZGFya19fTGF5ZXJfMS0yIj48cGF0aCBkPSJNMTM3LjE3IDE1Ni45OHYtMTUuNTZjLTUuMzQtLjczLTEwLjc2LTEuMTgtMTYuMjktMS4xOEM1NC4yMyAxNDAuMjQgMCAxOTQuNDcgMCAyNjEuMTNjMCA0MC45IDIwLjQzIDc3LjA5IDUxLjYxIDk4Ljk3LTIwLjEyLTIxLjYtMzIuNDYtNTAuNTMtMzIuNDYtODIuMzEgMC02NS43IDUyLjY5LTExOS4yOCAxMTguMDMtMTIwLjgxWiIgY2xhc3M9InRpa3Rva19pY29uX2RhcmtfX2Nscy0zIi8+PHBhdGggZD0iTTE0MC4wMiAzMzNjMjkuNzQgMCA1NC0yMy42NiA1NS4xLTUzLjEzbC4xMS0yNjMuMmg0OC4wOGMtMS01LjQxLTEuNTUtMTAuOTctMS41NS0xNi42N2gtNjUuNjdsLS4xMSAyNjMuMmMtMS4xIDI5LjQ3LTI1LjM2IDUzLjEzLTU1LjEgNTMuMTMtOS4yNCAwLTE3Ljk1LTIuMzEtMjUuNjEtNi4zNEMxMDUuMyAzMjMuOSAxMjEuNiAzMzMgMTQwLjAyIDMzM1pNMzMzLjEzIDEwNlY5MS4zN2MtMTguMzQgMC0zNS40My01LjQ1LTQ5Ljc2LTE0LjggMTIuNzYgMTQuNjUgMzAuMDkgMjUuMjIgNDkuNzYgMjkuNDNaIiBjbGFzcz0idGlrdG9rX2ljb25fZGFya19fY2xzLTMiLz48cGF0aCBkPSJNMjgzLjM4IDc2LjU3Yy0xMy45OC0xNi4wNS0yMi40Ny0zNy0yMi40Ny01OS45MWgtMTcuNTljNC42MyAyNS4wMiAxOS40OCA0Ni40OSA0MC4wNiA1OS45MVpNMTIwLjg4IDIwNS45MmMtMzAuNDQgMC01NS4yMSAyNC43Ny01NS4yMSA1NS4yMSAwIDIxLjIgMTIuMDMgMzkuNjIgMjkuNiA0OC44Ni02LjU1LTkuMDgtMTAuNDUtMjAuMTgtMTAuNDUtMzIuMiAwLTMwLjQ0IDI0Ljc3LTU1LjIxIDU1LjIxLTU1LjIxIDUuNjggMCAxMS4xMy45NCAxNi4yOSAyLjU1di02Ny4wNWMtNS4zNC0uNzMtMTAuNzYtMS4xOC0xNi4yOS0xLjE4LS45NiAwLTEuOS4wNS0yLjg1LjA3djUxLjQ5Yy01LjE2LTEuNjEtMTAuNjEtMi41NS0xNi4yOS0yLjU1WiIgY2xhc3M9InRpa3Rva19pY29uX2RhcmtfX2Nscy0yIi8+PHBhdGggZD0iTTMzMy4xMyAxMDZ2NTEuMDRjLTM0LjA1IDAtNjUuNjEtMTAuODktOTEuMzctMjkuMzh2MTMzLjQ3YzAgNjYuNjYtNTQuMjMgMTIwLjg4LTEyMC44OCAxMjAuODgtMjUuNzYgMC00OS42NC04LjEyLTY5LjI4LTIxLjkxIDIyLjA4IDIzLjcxIDUzLjU0IDM4LjU3IDg4LjQyIDM4LjU3IDY2LjY2IDAgMTIwLjg4LTU0LjIzIDEyMC44OC0xMjAuODhWMTQ0LjMzYzI1Ljc2IDE4LjQ5IDU3LjMyIDI5LjM4IDkxLjM3IDI5LjM4di02NS42OGMtNi41NyAwLTEyLjk3LS43MS0xOS4xNC0yLjAzWiIgY2xhc3M9InRpa3Rva19pY29uX2RhcmtfX2Nscy0yIi8+PHBhdGggZD0iTTI0MS43NiAyNjEuMTNWMTI3LjY2YzI1Ljc2IDE4LjQ5IDU3LjMyIDI5LjM4IDkxLjM3IDI5LjM4VjEwNmMtMTkuNjctNC4yMS0zNy0xNC43Ny00OS43Ni0yOS40My0yMC41OC0xMy40Mi0zNS40My0zNC44OC00MC4wNi01OS45MWgtNDguMDhsLS4xMSAyNjMuMmMtMS4xIDI5LjQ3LTI1LjM2IDUzLjEzLTU1LjEgNTMuMTMtMTguNDIgMC0zNC43Mi05LjEtNDQuNzUtMjMuMDEtMTcuNTctOS4yNS0yOS42LTI3LjY3LTI5LjYtNDguODYgMC0zMC40NCAyNC43Ny01NS4yMSA1NS4yMS01NS4yMSA1LjY4IDAgMTEuMTMuOTQgMTYuMjkgMi41NXYtNTEuNDlDNzEuODMgMTU4LjUgMTkuMTQgMjEyLjA4IDE5LjE0IDI3Ny43OGMwIDMxLjc4IDEyLjM0IDYwLjcxIDMyLjQ2IDgyLjMxQzcxLjIzIDM3My44NyA5NS4xMiAzODIgMTIwLjg4IDM4MmM2Ni42NSAwIDEyMC44OC01NC4yMyAxMjAuODgtMTIwLjg4WiIgc3R5bGU9ImZpbGw6I2ZmZiIvPjwvZz48L3N2Zz4="
+      pageHosts:
+        - tiktok.com
+      originPattern: '/(?:video|photo)/(\d+)'
+      thumbnail: og-image
+      imageHosts:
+        - tiktokcdn.com
+        - tiktokcdn-eu.com
+        - tiktokcdn-us.com
+    analysisSchema:
+      type: object
+      properties:
+        postUrl:
+          type: string
+          minLength: 1
+          title: Post URL
+        accountHandle:
+          type: string
+          minLength: 1
+          title: Account handle
+        caption:
+          type: string
+          title: Caption
+        hashtags:
+          type: array
+          items:
+            type: string
+          title: Hashtags
+        decision:
+          type: string
+          enum:
+            - liked
+            - commented
+            - liked_and_commented
+          title: Agent decision
+        likeCount:
+          type: integer
+          minimum: 0
+          title: Likes
+        viewCount:
+          type: integer
+          minimum: 0
+          title: Views
+        commentCount:
+          type: integer
+          minimum: 0
+          title: Comments
+        shareCount:
+          type: integer
+          minimum: 0
+          title: Shares
+        saveCount:
+          type: integer
+          minimum: 0
+          title: Saves
+        creativeFeatures:
+          type: object
+          title: Creative features
+          properties:
+            mediaType:
+              type: string
+              enum:
+                - video
+                - image
+                - carousel
+              title: Media type
+            format:
+              type: string
+              title: Format
+            duration:
+              type: number
+              minimum: 0
+              title: Duration (seconds)
+            hasTextOverlay:
+              type: boolean
+              title: Text overlay
+            facecam:
+              type: boolean
+              title: Facecam
+            visualStyle:
+              type: array
+              items:
+                type: string
+              title: Visual style
+            textStrategy:
+              type: object
+              title: Text strategy
+              properties:
+                persistence:
+                  type: string
+                  enum:
+                    - static
+                    - changing
+                  title: Persistence
+                position:
+                  type: string
+                  title: Position
+              additionalProperties: false
+            mediaStructure:
+              type: string
+              title: Media structure
+          additionalProperties: false
+        structureType:
+          type: string
+          enum:
+            - narrative
+            - montage
+            - other
+          title: Structure type
+        hook:
+          type: string
+          title: Hook
+        pacing:
+          type: string
+          title: Pacing
+        narrativeStructure:
+          type: string
+          title: Narrative structure
+        payoff:
+          type: string
+          title: Payoff
+        cta:
+          type: string
+          title: Call to action
+        transcriptRef:
+          type: string
+          title: Transcript reference
+        frameRefs:
+          type: array
+          items:
+            type: string
+          title: Frame references
+        relevanceReason:
+          type: string
+          title: Why it was retained
+        trigger:
+          type: string
+          enum:
+            - liked
+            - saved
+            - commented
+            - high_performance
+          title: Trigger
+        creativeMechanic:
+          type: string
+          title: Creative mechanic
+        informationCarrier:
+          type: array
+          items:
+            type: string
+            enum:
+              - text
+              - visuals
+              - speech
+          title: Information carrier
+      required:
+        - postUrl
+      additionalProperties: false
