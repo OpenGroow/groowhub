@@ -6,9 +6,9 @@
       "name": "Source Agent",
       "description": "A system-level agent that judges every origin's Sources against a fixed rubric.",
       "repository": "OpenGroow/groowhub",
-      "tag": "source@1.4.0",
-      "asset": "opengroow-source-1.4.0.tgz",
-      "digest": "sha256:74e4eec7bad70ba108200dd77ce618aef639ceabb7b03ae17d6e75ed4b57b1ae",
+      "tag": "source@1.4.1",
+      "asset": "opengroow-source-1.4.1.tgz",
+      "digest": "sha256:17c9f3632f8d64a9f999a002133ed8c9271cd50c7275c9d5ac06d8e2a3afc368",
       "category": "system",
       "verification": "official"
     },
@@ -28,9 +28,9 @@
       "name": "Strategy Agent",
       "description": "A system-level agent that periodically reads how the Project's content performed and keeps a concise Strategic Memory of what it learned. It only reads OpenGroow's data and never creates a Mission, a Production Recipe or a Publication.",
       "repository": "OpenGroow/groowhub",
-      "tag": "strategy@1.4.1",
-      "asset": "opengroow-strategy-1.4.1.tgz",
-      "digest": "sha256:449731f9efe9456fccb75c27d4f4d098b12e89754009c464f3d1a3aa071efc7c",
+      "tag": "strategy@1.5.0",
+      "asset": "opengroow-strategy-1.5.0.tgz",
+      "digest": "sha256:fb4393cd9bacaafb5576a3a79dfb85c5e414adbf912ec2f76b3f3454a39cf459",
       "category": "system",
       "verification": "official"
     }
