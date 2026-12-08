@@ -6,9 +6,9 @@
       "name": "Source Agent",
       "description": "A system-level agent that judges every origin's Sources against a fixed rubric.",
       "repository": "OpenGroow/groowhub",
-      "tag": "source@1.3.1",
-      "asset": "opengroow-source-1.3.1.tgz",
-      "digest": "sha256:b15f3880b82c8ccf14b0fbd3b8fd4582b4a58c01b0baac66aef76eaaf5ee7874",
+      "tag": "source@1.4.0",
+      "asset": "opengroow-source-1.4.0.tgz",
+      "digest": "sha256:74e4eec7bad70ba108200dd77ce618aef639ceabb7b03ae17d6e75ed4b57b1ae",
       "category": "system",
       "verification": "official"
     },
