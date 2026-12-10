@@ -24,7 +24,7 @@ missionTypes:
       - key: prompt
         label: Subject
         type: text
-        required: true
+        required: false
 
     recipes:
       - id: freeform
@@ -51,6 +51,8 @@ missionTypes:
 
     publish:
       kind: video
+
+    analytics: {}
 
     review:
       kind: video
