@@ -14,6 +14,7 @@ GroowHub is the official Template hub for [OpenGroow](https://github.com/OpenGro
 | Template | Description | Category | Verification |
 | --- | --- | --- | --- |
 | [`@opengroow/source`](packages/source) | Declares the shared social publication Source types and proposes Creative Families for unclassified Sources | system | official |
+| [`@opengroow/recipe`](packages/recipe) | Designs Production Recipes on demand by adapting or modifying an existing one, and only proposes them (read-only) | system | official |
 | [`@opengroow/strategy`](packages/strategy) | Periodically reviews how the Project's content performed and keeps a concise Strategic Memory (read-only) | system | official |
 
 The full list lives in [`index.json`](index.json).

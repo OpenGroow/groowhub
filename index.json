@@ -33,6 +33,17 @@
       "digest": "sha256:ecbe6e8fdb33d643563d721d4c8cd332216c698468f0b5373230b3e01c34664f",
       "category": "system",
       "verification": "official"
+    },
+    {
+      "id": "@opengroow/recipe",
+      "name": "Recipe Agent",
+      "description": "A system-level agent that designs Production Recipes on demand: it adapts or modifies an existing recipe and only proposes the result for review. It only reads OpenGroow's data and never creates a recipe, a Mission or a Publication.",
+      "repository": "OpenGroow/groowhub",
+      "tag": "recipe@1.0.0",
+      "asset": "opengroow-recipe-1.0.0.tgz",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "category": "system",
+      "verification": "official"
     }
   ]
 }
