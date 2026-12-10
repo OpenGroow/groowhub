@@ -4,9 +4,9 @@
     {
       "slug": "moneyprinterturbo/create_reel/freeform",
       "id": "@opengroow/moneyprinterturbo",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "verification": "official",
-      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/moneyprinterturbo@1.5.1/packages/moneyprinterturbo",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/moneyprinterturbo@1.6.0/packages/moneyprinterturbo",
       "name": "Freeform",
       "description": "Generate a short video with MoneyPrinterTurbo",
       "recipeId": "freeform",
@@ -14,7 +14,7 @@
       "missionType": "create_reel",
       "missionTypeLabel": "Create reel",
       "contentType": "video",
-      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/f76e0914a571cfb6bc57a98813f658746c25983a/packages/moneyprinterturbo/recipes/create_reel/freeform.png",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/ddbd45fb8ac514ca7d6b989c48fe6ea15141a75b/packages/moneyprinterturbo/recipes/create_reel/freeform.png",
       "instructions": "Create a short video from the Mission Brief, using the requested subject and tone.",
       "constraints": [],
       "parameters": {
@@ -34,7 +34,7 @@
           "bgm_volume": 0.2
         }
       },
-      "fileUrl": "https://github.com/OpenGroow/groowhub/blob/moneyprinterturbo@1.5.1/packages/moneyprinterturbo/recipes/create_reel/freeform.yml"
+      "fileUrl": "https://github.com/OpenGroow/groowhub/blob/moneyprinterturbo@1.6.0/packages/moneyprinterturbo/recipes/create_reel/freeform.yml"
     }
   ],
   "agents": [
@@ -57,13 +57,13 @@
     {
       "slug": "moneyprinterturbo",
       "id": "@opengroow/moneyprinterturbo",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "verification": "official",
-      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/moneyprinterturbo@1.5.1/packages/moneyprinterturbo",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/moneyprinterturbo@1.6.0/packages/moneyprinterturbo",
       "name": "MoneyPrinterTurbo Agent",
       "description": "Produces short-form reels from a single detailed prompt — no shot-by-shot storyboard — through moneyprinterturbo-mcp, and publishes them to the Project's configured channels after human review.",
       "category": "marketing",
-      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/f76e0914a571cfb6bc57a98813f658746c25983a/packages/moneyprinterturbo/profiles/agent.webp",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/ddbd45fb8ac514ca7d6b989c48fe6ea15141a75b/packages/moneyprinterturbo/profiles/agent.webp",
       "missionTypes": [
         {
           "type": "create_reel",
