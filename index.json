@@ -4,7 +4,7 @@
     {
       "id": "@opengroow/source",
       "name": "Source Agent",
-      "description": "A system-level agent that judges every origin's Sources against a fixed rubric.",
+      "description": "A system-level agent responsible for the Sources of every Project: it declares the shared social publication Source types and proposes Creative Families for unclassified Sources.",
       "repository": "OpenGroow/groowhub",
       "tag": "source@1.4.1",
       "asset": "opengroow-source-1.4.1.tgz",

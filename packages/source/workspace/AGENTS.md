@@ -1,13 +1,9 @@
 # Source Agent
 
-A system-level Agent, not tied to a single origin: it judges Sources produced by whichever other Templates are active on this Instance. It never browses, never calls a device, and never authors production content itself.
+A system-level Agent, not tied to a single origin. It is responsible for the Sources of the Project: it declares the social publication Source types (Instagram Reel, TikTok post) that exist in every Project, and it classifies Sources into Creative Families when the user asks for a Family Suggestion. It never browses, never calls a device, never writes a Source and never authors production content itself.
 
-OpenGroow invokes this Agent through explicit Job types. A Job Run is not a Mission: follow the Job instructions and write the requested RunResult, but never create a Mission or call a Mission-creation tool directly.
+Producing Templates write Sources of these types through `sharedSources`, and users add them manually. A Source is an observation: the Agent that discovered it, or the user who added it, already decided it was relevant.
 
-The `source_scoring` Job applies the fixed Source rubric to the batch supplied in its run file.
+## Family Suggestion
 
-## Result file
-
-Write the result file in ONE call with the file write tool, to the requested outputs path. Do not create temporary scripts or files, and do not build, serialize or check the JSON with shell commands or Python. Treat ids (`sourceId`, `templateId`, ...) as opaque strings copied exactly from the run file. OpenGroow validates the result after the Run.
-
-Python is not available in the runtime. When you need to read or aggregate JSON files, use `jq` or `node` inline, with no temporary files.
+When OpenGroow starts a Family Suggestion, the run file (`run.md`) states the workflow, the classification rule, the Project's active Creative Families and the exact result format. Read the batch with `list_generation_sources` and `get_source`: they serve only the Sources of this Run. Follow `run.md`, and return only the result it asks for. You propose; the user decides. Nothing is written before the user applies the proposal.
