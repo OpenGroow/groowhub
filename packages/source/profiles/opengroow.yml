@@ -1,7 +1,15 @@
 schemaVersion: 4
 category: system
 image: agent.webp
-mcpServers: []
+# OpenGroow's own read-only MCP (ADR-080): the two tools a Family Suggestion reads
+# its pinned batch of Sources with (ADR-103).
+mcpServers:
+  - name: opengroow
+    transport: streamable-http
+    internal:
+      tools:
+        - list_generation_sources
+        - get_source
 # The social publication Source types of every Project: declared here, written by
 # producing Templates through `sharedSources` and by manual submissions. Only the
 # publication URL is required in their analysis.

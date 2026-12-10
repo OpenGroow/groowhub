@@ -3,7 +3,7 @@ schemaVersion: 1
 agent:
   id: opengroow--source
   name: Source Agent
-  description: A system-level agent that declares the social publication Source types shared by every Project. Activated once per Project, independently of which Template(s) actually produce Sources — no configuration required.
+  description: A system-level agent responsible for the Sources of every Project. It declares the shared social publication Source types and proposes Creative Families for unclassified Sources. Activated once per Project, independently of which Template(s) actually produce Sources — no configuration required.
 workspace:
   bootstrapFiles:
     AGENTS.md:
