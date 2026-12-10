@@ -41,16 +41,21 @@
     {
       "slug": "source",
       "id": "@opengroow/source",
-      "version": "1.4.1",
+      "version": "1.6.0",
       "verification": "official",
-      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/source@1.4.1/packages/source",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/source@1.6.0/packages/source",
       "name": "Source Agent",
-      "description": "A system-level agent that judges every origin's Sources against a fixed, origin-agnostic rubric. Activated once per Project, independently of which Template(s) actually produce Sources — no configuration required.",
+      "description": "A system-level agent responsible for the Sources of every Project. It declares the shared social publication Source types and proposes Creative Families for unclassified Sources. Activated once per Project, independently of which Template(s) actually produce Sources — no configuration required.",
       "category": "system",
-      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/4622a55bfe5436b3c1a98b760550f158b80dd0bc/packages/source/profiles/agent.webp",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/236980218c1d487e1cb7a4ace917dcd70f5b2c8c/packages/source/profiles/agent.webp",
       "missionTypes": [],
       "recipes": [],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "kind": "MCP server",
+          "name": "opengroow"
+        }
+      ],
       "prerequisites": [],
       "requirements": []
     },
@@ -87,13 +92,13 @@
     {
       "slug": "strategy",
       "id": "@opengroow/strategy",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "verification": "official",
-      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/strategy@1.5.0/packages/strategy",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/strategy@1.5.1/packages/strategy",
       "name": "Strategy Agent",
       "description": "A system-level agent that periodically reads how the Project's content performed and keeps a concise Strategic Memory of what it learned. It also proposes a Content Plan for a coming period. It only reads OpenGroow's data and never creates a Mission, a Production Recipe or a Publication.",
       "category": "system",
-      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/4622a55bfe5436b3c1a98b760550f158b80dd0bc/packages/strategy/profiles/agent.webp",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/236980218c1d487e1cb7a4ace917dcd70f5b2c8c/packages/strategy/profiles/agent.webp",
       "missionTypes": [],
       "recipes": [],
       "dependencies": [
