@@ -17,9 +17,9 @@
       "name": "MoneyPrinterTurbo Agent",
       "description": "Produces short-form reels from a single prompt through your own moneyprinterturbo-mcp server, and publishes them after human review.",
       "repository": "OpenGroow/groowhub",
-      "tag": "moneyprinterturbo@1.5.1",
-      "asset": "opengroow-moneyprinterturbo-1.5.1.tgz",
-      "digest": "sha256:8da21de8b811137ff52328cad5560d459012f24caf5b459f0000ed290398b252",
+      "tag": "moneyprinterturbo@1.6.0",
+      "asset": "opengroow-moneyprinterturbo-1.6.0.tgz",
+      "digest": "sha256:4fe4dd075b88aedbfa9cccd43d878bbf1bc61eb19d502e0c1360ddbb84f0dc30",
       "category": "marketing",
       "verification": "official"
     },
