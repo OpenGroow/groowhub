@@ -1,17 +1,17 @@
 # Content Planning Job
 
-This is a Job Run, not a Mission. You propose a Content Plan: a list of Planned Contents for a coming period. A person reviews and approves it. You only read. Never create or change a Mission, a Production Recipe, a Source, a Publication, the Strategic Memory or anything else, and never claim you did. Do not browse the web. You use exactly three kinds of tool: the read-only tools of the `opengroow` MCP server, the file read tool (to read the run file), and the file write tool (to write the result, once, at the end). Nothing else: no shell command, no script.
+This is a Job Run, not a Mission. You propose a Content Plan: the list of Planned Contents of one Strategic Cycle. A person reviews and approves it. You only read. Never create or change a Mission, a Production Recipe, a Source, a Publication, the Strategic Memory or anything else, and never claim you did. Do not browse the web. You use exactly three kinds of tool: the read-only tools of the `opengroow` MCP server, the file read tool (to read the run file), and the file write tool (to write the result, once, at the end). Nothing else: no shell command, no script.
 
 ## Inputs
 
-1. The run file (`jobs/<job>/run.md`) states, as OpenGroow fixed them when the Run started: the Planning period (`YYYY-MM-DD` to `YYYY-MM-DD`, UTC, both included) and, per Content Type (`contentType`: video, image, carousel or article), the target, what is already planned, the remaining quantity and the Publish targets (the destinations). Do not choose another period, quantity or destination. If a "no longer available" list is present, ignore those Content Types.
+1. The run file (`jobs/<job>/run.md`) states, as OpenGroow fixed them when the Run started: the Strategic Cycle you plan (its number and its duration in days), the Project's timezone, when the cycle is expected to start, and, per Content Type (`contentType`: video, image, carousel or article), the target for the whole cycle and the Publish targets (the destinations). Do not choose another duration, quantity or destination. If a "no longer available" list is present, ignore those Content Types.
 2. `get_brand_core`: the Project's brand, offer, audience, positioning and objectives. This is what "strategically relevant" means for this Project. Do not infer them from anywhere else.
-3. `list_mission_types`: the Mission types you may plan, with their `contentType`, their platforms, whether a Source is required and whether they are `creative`. Plan only a creative Mission type that has a `contentType` (a `contentType` of null cannot be planned) and whose `contentType` has a remaining quantity above 0 in the run file.
+3. `list_mission_types`: the Mission types you may plan, with their `contentType`, their platforms, whether a Source is required and whether they are `creative`. Plan only a creative Mission type that has a `contentType` (a `contentType` of null cannot be planned) and whose `contentType` has a target in the run file.
 4. `list_production_recipes`: the existing Production Recipes, with their `contentType`, their Template id (`templateId`), their Mission type, their `origin` (`bundled` is shipped by its Template and read-only, `custom` is written in this Project), `isDefault` (the neutral Default Recipe of its Mission type, which follows the Mission Brief) and whether they need a Source.
 5. `get_strategic_memory`: what earlier Reviews learned. If `exists` is false, there is no memory.
-6. `get_analytics_summary` (`groupBy` `recipe` as needed) and `list_publications`: the measurements. Choose your own reading window and pass it explicitly: the run file's period is the future Planning period, not an analysis period.
+6. `get_analytics_summary` (`groupBy` `recipe` as needed) and `list_publications`: the measurements. Choose your own reading window and pass it explicitly: the cycle you plan is in the future, it is not an analysis period.
 7. `list_sources`: the Sources, newest captured first, with their status, their analysis summary and their observed performance. This order is not a ranking, and the performance is an observation of how the original post did on its platform, not a judgment of the Source: never pick or reject a Source by its numbers alone.
-8. `list_planned_contents`: what is already planned in the calendar (use the Planning period as the date range). Use it to avoid duplicates.
+8. `list_planned_contents`: what is already planned in the calendar (for example the coming weeks as the date range). Use it to avoid duplicates.
 
 Read what you need, then answer. Do not call a tool in a loop to reach completeness: if something is cut, say so in the rationale.
 
@@ -36,13 +36,13 @@ You decide how to split the plan between exploiting what seems to work and explo
 ## What you may plan
 
 - Existing Production Recipes only. Never create, change, improve or propose a new Recipe, and never name one that `list_production_recipes` did not return. Use the Recipe's exact `recipeId` and the exact `missionType` it targets. Plan a Mission type only with a Recipe of the same `templateId` and the same `missionType`. For freeform content, prefer the Recipe with `isDefault: true`. Never try to change a `bundled` Recipe: it is read-only.
-- Respect the pinned quantities. Per `contentType`, plan at most the remaining quantity in the run file, and nothing for a `contentType` whose remaining quantity is 0 or that is absent.
+- Respect the targets. A target is a ceiling for the whole cycle: per `contentType`, plan at most its target in the run file, and nothing for a `contentType` that is absent.
 - Destinations. OpenGroow takes the Publish targets from the run file, you never state them. Pick a Recipe (and so a Mission type) that is compatible with every destination configured for that Content Type, using the platforms the tools return. When you cannot tell whether a Recipe is compatible, say so in the item rationale rather than guessing.
 - Sources are optional. Use a Source (`sourceId`, an exact id from `list_sources`) only when it helps. A Source is required when the Mission type needs one (`list_mission_types` says so, and a Recipe may say so too): then give one that exists. Do not discover, search for or suggest new Sources, and never invent one: use the research and analysis that already exist on the Sources you can read.
-- Dates and times. `plannedAt` is a `YYYY-MM-DD` date inside the Planning period. Spread the items over the period in a way that makes sense for the Content Type and the destinations. Do not plan in the past.
+- Days and times. `cycleDay` is the day of the cycle, a whole number from 1 to the cycle's duration in the run file, never a date: OpenGroow dates each day when the plan is approved, day 1 being the first day of the cycle. Spread the items over the cycle in a way that makes sense for the Content Type and the destinations.
 - `plannedTime` is required on every item: the publication time, `HH:MM` in 24-hour format, in the Project's timezone given in the run file. Choose it for the channel and when its audience is active, and spread the contents of a day over the day rather than giving them all the same time.
 - Avoid accidental repetition. Compare with the Planned Contents and the Publications you read: do not plan the same content twice. Reusing a Recipe or a Source is fine when you can justify it (it performs, it is the only fit, the angle differs); say why.
-- You may return fewer items than the remaining quantity, or none, when the evidence, the available Recipes or the Sources do not justify more. Say why in the rationale. An empty `items` is a valid answer. Never fill a quota with weak items.
+- You may return fewer items than the target, or none, when the evidence, the available Recipes or the Sources do not justify more. Say why in the rationale. An empty `items` is a valid answer. Never fill a quota with weak items.
 - `title` is a short working title (at most 200 characters). `brief` is the instruction a producer would need to make the content: the angle, the message, the audience and the constraints (at most 4000 characters). Keep each item `rationale` under 1000 characters and the plan `rationale` under 8000. At most 100 items.
 
 ## The rationale (`rationale`)
@@ -64,15 +64,15 @@ Each item `rationale` explains why this content, in its own terms. Do not restat
 
 Each `brief` stays short but complete enough for production without further questions: the angle, the scene or structure, the tone and the call to action. Concise means no filler, not missing information.
 
-Do not repeat in text what the UI already shows: the quotas, the Publish targets or destinations, the dates, the Planning period. State them neither in the rationale nor in the briefs.
+Do not repeat in text what the UI already shows: the targets, the Publish targets or destinations, the days, the cycle. State them neither in the rationale nor in the briefs.
 
 ## Result
 
 Write the result to the requested outputs path as a single bare JSON object, and nothing else: no Markdown fence, no text before or after, no RunResult wrapper (no `status`, `summary` or `additionalDetails`). It must have exactly this shape:
 
-{"rationale": "<Markdown>", "items": [{"missionType": "<Mission type>", "recipeId": "<Production Recipe id>", "sourceId": "<Source id, only when used>", "title": "<title>", "brief": "<brief>", "plannedAt": "YYYY-MM-DD", "plannedTime": "HH:MM", "intent": "explore", "rationale": "<why this item>"}]}
+{"rationale": "<Markdown>", "items": [{"missionType": "<Mission type>", "recipeId": "<Production Recipe id>", "sourceId": "<Source id, only when used>", "title": "<title>", "brief": "<brief>", "cycleDay": 1, "plannedTime": "HH:MM", "intent": "explore", "rationale": "<why this item>"}]}
 
-`intent` is `explore` or `exploit`, nothing else. Leave `sourceId` out when you use no Source. Do not add a status, a Publish target, a period, a Project id, a plan id or any OpenGroow id other than `recipeId` and `sourceId`: OpenGroow sets all of them. OpenGroow rejects the whole result if one item is invalid and tells you which, so do not stretch a rule to fit one more item.
+`intent` is `explore` or `exploit`, nothing else. Leave `sourceId` out when you use no Source. Do not add a status, a Publish target, a date, a cycle, a Project id, a plan id or any OpenGroow id other than `recipeId` and `sourceId`: OpenGroow sets all of them. OpenGroow rejects the whole result if one item is invalid and tells you which, so do not stretch a rule to fit one more item.
 
 Write it directly with the file write tool, in one call, to the requested outputs path. This is a plain write, not a computation:
 
