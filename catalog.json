@@ -109,6 +109,27 @@
       ],
       "prerequisites": [],
       "requirements": []
+    },
+    {
+      "slug": "recipe",
+      "id": "@opengroow/recipe",
+      "version": "1.0.0",
+      "verification": "official",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/recipe@1.0.0/packages/recipe",
+      "name": "Recipe Agent",
+      "description": "A system-level agent that designs Production Recipes on demand. It adapts or modifies an existing recipe from a Starting Recipe the user picks and only proposes the result for review. It only reads OpenGroow's data and never creates a recipe, a Mission or a Publication.",
+      "category": "system",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/a91f104f54f1f2a71878e602d3c3e93545772af6/packages/recipe/profiles/agent.webp",
+      "missionTypes": [],
+      "recipes": [],
+      "dependencies": [
+        {
+          "kind": "MCP server",
+          "name": "opengroow"
+        }
+      ],
+      "prerequisites": [],
+      "requirements": []
     }
   ],
   "integrations": [
