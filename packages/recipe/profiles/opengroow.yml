@@ -1,0 +1,17 @@
+schemaVersion: 4
+category: system
+image: agent.webp
+# OpenGroow's own read-only MCP (ADR-080): the six tools a Recipe Generation reads
+# its inputs with (ADR-104). OpenGroow selects this Agent by its Template id and
+# checks this list on its release. No Job and no Source type.
+mcpServers:
+  - name: opengroow
+    transport: streamable-http
+    internal:
+      tools:
+        - get_brand_core
+        - list_mission_types
+        - list_production_recipes
+        - get_production_recipe
+        - list_generation_sources
+        - get_source
