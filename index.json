@@ -28,9 +28,9 @@
       "name": "Strategy Agent",
       "description": "A system-level agent that periodically reads how the Project's content performed and keeps a concise Strategic Memory of what it learned. It only reads OpenGroow's data and never creates a Mission, a Production Recipe or a Publication.",
       "repository": "OpenGroow/groowhub",
-      "tag": "strategy@1.5.1",
-      "asset": "opengroow-strategy-1.5.1.tgz",
-      "digest": "sha256:ecbe6e8fdb33d643563d721d4c8cd332216c698468f0b5373230b3e01c34664f",
+      "tag": "strategy@1.5.2",
+      "asset": "opengroow-strategy-1.5.2.tgz",
+      "digest": "sha256:815fd6b4a11e7da18051fd07994d66fd3d8c74bde921c1d97d0711ccadac72b6",
       "category": "system",
       "verification": "official"
     },
