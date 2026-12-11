@@ -41,7 +41,7 @@
       "repository": "OpenGroow/groowhub",
       "tag": "recipe@1.0.0",
       "asset": "opengroow-recipe-1.0.0.tgz",
-      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "digest": "sha256:6f1ad0e0523dc01ea0db57651f63fd18967aef0d97e073be1df6b362cf7ad3ff",
       "category": "system",
       "verification": "official"
     }
