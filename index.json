@@ -39,9 +39,9 @@
       "name": "Recipe Agent",
       "description": "A system-level agent that designs Production Recipes on demand: it adapts or modifies an existing recipe and only proposes the result for review. It only reads OpenGroow's data and never creates a recipe, a Mission or a Publication.",
       "repository": "OpenGroow/groowhub",
-      "tag": "recipe@1.0.0",
-      "asset": "opengroow-recipe-1.0.0.tgz",
-      "digest": "sha256:6f1ad0e0523dc01ea0db57651f63fd18967aef0d97e073be1df6b362cf7ad3ff",
+      "tag": "recipe@1.0.1",
+      "asset": "opengroow-recipe-1.0.1.tgz",
+      "digest": "sha256:78f6f57cf25c790c77b36b3c1f31f5100c8f4e655d788890dd6fae1956e31caa",
       "category": "system",
       "verification": "official"
     }
