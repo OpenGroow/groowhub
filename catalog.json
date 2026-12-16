@@ -92,13 +92,13 @@
     {
       "slug": "strategy",
       "id": "@opengroow/strategy",
-      "version": "1.5.2",
+      "version": "1.8.0",
       "verification": "official",
-      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/strategy@1.5.2/packages/strategy",
+      "sourceUrl": "https://github.com/OpenGroow/groowhub/tree/strategy@1.8.0/packages/strategy",
       "name": "Strategy Agent",
-      "description": "A system-level agent that periodically reads how the Project's content performed and keeps a concise Strategic Memory of what it learned. It also proposes a Content Plan for a coming period. It only reads OpenGroow's data and never creates a Mission, a Production Recipe or a Publication.",
+      "description": "A system-level agent that evaluates the Project's Strategic Cycles from how their content performed, and keeps a concise Strategic Memory of what it learned. It also proposes the Content Plan of the next Strategic Cycle. It only reads OpenGroow's data and never creates a Mission, a Production Recipe or a Publication.",
       "category": "system",
-      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/41a5867070f9460b0d05cf0000b1af669a5eb9ce/packages/strategy/profiles/agent.webp",
+      "image": "https://raw.githubusercontent.com/OpenGroow/groowhub/fb9216d980cf123d550868a6101288cbe91010fc/packages/strategy/profiles/agent.webp",
       "missionTypes": [],
       "recipes": [],
       "dependencies": [
