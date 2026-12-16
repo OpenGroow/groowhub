@@ -19,8 +19,8 @@ mcpServers:
         - get_source
         - get_production_recipe
 contextProviders:
-  - strategic-review-period
-  - content-planning-targets
+  - strategic-cycle-report
+  - strategic-cycle-plan
 jobTypes:
   - type: strategic_review
     lifecycle: strategy
